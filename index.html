@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dra. Kalendra Vilete — Medicina da Dor · Governador Valadares</title>
+<meta name="description" content="Especialista em Medicina da Dor em Governador Valadares. Tratamento de dor crônica, lombar, fibromialgia, neuropática e mais. Agende sua avaliação.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --verde: #1B4332;
+    --verde-medio: #2D6A4F;
+    --verde-claro: #95D5B2;
+    --verde-bg: #F0F7F4;
+    --dourado: #C9A84C;
+    --dourado-claro: #F5EDD6;
+    --cinza-bg: #F8F8F6;
+    --cinza-borda: #E5E5E0;
+    --texto: #1A1A1A;
+    --texto-suave: #5A5A55;
+    --branco: #FFFFFF;
+    --fonte-display: 'Playfair Display', Georgia, serif;
+    --fonte-corpo: 'Inter', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--fonte-corpo); color: var(--texto); background: var(--branco); line-height: 1.6; }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--verde);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.75rem 2rem;
+  }
+  .topbar-marca { color: var(--branco); }
+  .topbar-marca strong { font-family: var(--fonte-display); font-size: 1.05rem; font-weight: 600; display: block; }
+  .topbar-marca span { font-size: 0.72rem; color: var(--verde-claro); letter-spacing: 0.08em; text-transform: uppercase; }
+  .btn-topo {
+    background: var(--dourado); color: var(--verde); border: none;
+    padding: 0.55rem 1.4rem; border-radius: 4px;
+    font-family: var(--fonte-corpo); font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; text-decoration: none; white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-topo:hover { background: #b8943e; transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--verde);
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: 88vh; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; top: 0; left: 50%; right: 0; bottom: 0;
+    background: #D4EAE0;
+    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0% 100%);
+    z-index: 0;
+  }
+  .hero-esq {
+    padding: 5rem 3rem 5rem 3rem;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 1;
+  }
+  .hero-dir {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+    padding: 3rem 2rem 0;
+  }
+  .kicker {
+    display: inline-block;
+    background: rgba(201,168,76,0.18); color: var(--dourado);
+    padding: 0.3rem 0.85rem; border-radius: 2px;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--dourado);
+  }
+  .hero h1 {
+    font-family: var(--fonte-display); font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700; color: var(--branco); line-height: 1.15;
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 em { font-style: italic; color: var(--dourado); }
+  .hero-apoio {
+    font-size: 1rem; color: rgba(255,255,255,0.78);
+    max-width: 430px; line-height: 1.7; margin-bottom: 2rem;
+  }
+  .btn-hero-pri {
+    display: inline-block; background: var(--dourado); color: var(--verde);
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-weight: 600; font-size: 0.95rem; text-decoration: none;
+    transition: background 0.2s, transform 0.15s; margin-right: 0.75rem; margin-bottom: 0.75rem;
+  }
+  .btn-hero-pri:hover { background: #b8943e; transform: translateY(-2px); }
+  .btn-hero-sec {
+    display: inline-block; border: 1.5px solid rgba(255,255,255,0.45); color: var(--branco);
+    padding: 0.9rem 2rem; border-radius: 4px;
+    font-weight: 500; font-size: 0.95rem; text-decoration: none;
+    transition: border-color 0.2s, background 0.2s; margin-bottom: 0.75rem;
+  }
+  .btn-hero-sec:hover { border-color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.07); }
+  .hero-microcopy {
+    font-size: 0.75rem; color: rgba(255,255,255,0.5);
+    margin-top: 0.5rem; display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .hero-microcopy span::before { content: '· '; }
+  .hero-microcopy span:first-child::before { content: ''; }
+  .hero-foto-wrap {
+    width: 100%; max-width: 380px;
+    border-radius: 8px 8px 0 0; overflow: hidden;
+    box-shadow: 0 -8px 40px rgba(0,0,0,0.15);
+    background: #B7D5C8;
+    min-height: 380px; position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+  .foto-placeholder {
+    width: 100%; height: 420px;
+    background: linear-gradient(160deg, #2D6A4F 0%, #B7D5C8 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .foto-placeholder svg { opacity: 0.4; }
+  .foto-placeholder span { font-size: 0.78rem; color: rgba(255,255,255,0.6); font-style: italic; }
+  .selos {
+    display: flex; gap: 0.6rem; flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+  .selo {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+    padding: 0.35rem 0.75rem; border-radius: 3px;
+    font-size: 0.7rem; color: rgba(255,255,255,0.8); font-weight: 500;
+  }
+  .selo-dourado {
+    background: rgba(201,168,76,0.15); border-color: rgba(201,168,76,0.4);
+    color: var(--dourado);
+  }
+
+  /* ── SEÇÃO GENÉRICA ── */
+  .secao { padding: 5rem 2rem; }
+  .secao-alt { background: var(--cinza-bg); }
+  .secao-verde { background: var(--verde); color: var(--branco); }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .rotulo {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--dourado);
+    margin-bottom: 0.6rem;
+  }
+  .secao-titulo {
+    font-family: var(--fonte-display); font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 700; line-height: 1.2; margin-bottom: 1rem;
+    color: var(--verde);
+  }
+  .secao-verde .secao-titulo { color: var(--branco); }
+  .secao-apoio {
+    font-size: 1rem; color: var(--texto-suave); max-width: 560px; line-height: 1.7;
+    margin-bottom: 2.5rem;
+  }
+  .secao-verde .secao-apoio { color: rgba(255,255,255,0.72); }
+
+  /* ── SIM? ── */
+  .sim-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-bottom: 2.5rem;
+  }
+  .sim-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    background: var(--verde-bg); border: 1px solid var(--cinza-borda);
+    border-radius: 6px; padding: 1.1rem 1.25rem;
+  }
+  .sim-num {
+    font-family: var(--fonte-display); font-size: 1.6rem; font-weight: 700;
+    color: var(--verde-claro); line-height: 1; flex-shrink: 0;
+    min-width: 2rem;
+  }
+  .sim-texto { font-size: 0.9rem; color: var(--texto-suave); line-height: 1.55; padding-top: 0.2rem; }
+  .remate {
+    background: var(--dourado-claro); border-left: 3px solid var(--dourado);
+    padding: 1rem 1.4rem; border-radius: 0 6px 6px 0;
+    font-size: 0.95rem; font-weight: 500; color: var(--texto);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── SOBRE ── */
+  .sobre-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+  }
+  .sobre-foto {
+    background: var(--verde-bg);
+    border-radius: 8px; overflow: hidden;
+    min-height: 420px; display: flex; align-items: center; justify-content: center;
+    border: 1px solid var(--cinza-borda);
+  }
+  .sobre-foto-inner {
+    width: 100%; height: 420px;
+    background: linear-gradient(135deg, #D4EAE0 0%, #95D5B2 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .sobre-foto-inner span { font-size: 0.78rem; color: var(--verde-medio); font-style: italic; }
+  .credenciais { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.5rem; }
+  .credencial-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.85rem; color: var(--texto-suave);
+  }
+  .credencial-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--dourado); flex-shrink: 0;
+  }
+
+  /* ── CONDIÇÕES ── */
+  .condicoes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+  .condicao-card {
+    background: var(--branco); border: 1px solid var(--cinza-borda);
+    border-radius: 6px; padding: 1.1rem 1.25rem;
+    transition: border-color 0.2s, transform 0.2s;
+    border-top: 3px solid var(--verde);
+  }
+  .condicao-card:hover { border-color: var(--verde-medio); transform: translateY(-2px); }
+  .condicao-card strong { display: block; font-size: 0.9rem; font-weight: 600; color: var(--verde); margin-bottom: 0.3rem; }
+  .condicao-card p { font-size: 0.82rem; color: var(--texto-suave); line-height: 1.5; }
+  .nota-condicoes {
+    margin-top: 2rem; padding: 1rem 1.4rem;
+    background: var(--verde-bg); border-radius: 6px;
+    font-size: 0.87rem; color: var(--texto-suave);
+    border-left: 3px solid var(--verde-claro);
+  }
+
+  /* ── COMO TRATAMOS ── */
+  .tratamentos-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem;
+  }
+  .tratamento-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 6px; padding: 1.5rem 1.25rem;
+  }
+  .tratamento-icon {
+    width: 40px; height: 40px; border-radius: 4px;
+    background: rgba(201,168,76,0.2); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+  }
+  .tratamento-icon svg { color: var(--dourado); }
+  .tratamento-card strong { display: block; font-size: 0.95rem; font-weight: 600; color: var(--branco); margin-bottom: 0.4rem; }
+  .tratamento-card p { font-size: 0.83rem; color: rgba(255,255,255,0.65); line-height: 1.55; }
+
+  /* ── COMO FUNCIONA ── */
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .passo { text-align: center; }
+  .passo-num {
+    font-family: var(--fonte-display); font-size: 3rem; font-weight: 700;
+    color: var(--verde-claro); line-height: 1; margin-bottom: 0.75rem; display: block;
+  }
+  .passo strong { display: block; font-size: 1rem; font-weight: 600; color: var(--branco); margin-bottom: 0.4rem; }
+  .passo p { font-size: 0.85rem; color: rgba(255,255,255,0.65); line-height: 1.6; }
+  .passo-divisor {
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.2); font-size: 1.5rem; padding-top: 2.5rem;
+  }
+
+  /* ── DEPOIMENTOS ── */
+  .depoimentos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .depoimento-card {
+    background: var(--branco); border: 1px solid var(--cinza-borda); border-radius: 6px;
+    padding: 1.5rem 1.25rem;
+  }
+  .depoimento-stars { color: var(--dourado); font-size: 0.9rem; margin-bottom: 0.75rem; }
+  .depoimento-texto { font-size: 0.9rem; color: var(--texto-suave); line-height: 1.65; margin-bottom: 1rem; font-style: italic; }
+  .depoimento-autor { font-size: 0.8rem; font-weight: 600; color: var(--verde); }
+  .doctoralia-bloco {
+    margin-top: 2rem; background: var(--verde-bg); border-radius: 8px;
+    padding: 1.5rem 2rem; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem; border: 1px solid var(--cinza-borda);
+  }
+  .doctoralia-bloco strong { font-size: 1rem; color: var(--verde); font-weight: 600; display: block; margin-bottom: 0.25rem; }
+  .doctoralia-bloco p { font-size: 0.85rem; color: var(--texto-suave); }
+
+  /* ── FAQ ── */
+  .faq-lista { display: flex; flex-direction: column; gap: 0; }
+  .faq-item { border-bottom: 1px solid var(--cinza-borda); }
+  .faq-pergunta {
+    width: 100%; background: none; border: none; text-align: left;
+    padding: 1.25rem 0; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--fonte-corpo); font-size: 0.95rem; font-weight: 500; color: var(--texto);
+    gap: 1rem;
+  }
+  .faq-chevron {
+    flex-shrink: 0; width: 20px; height: 20px;
+    border-right: 2px solid var(--verde); border-bottom: 2px solid var(--verde);
+    transform: rotate(45deg); transition: transform 0.3s;
+    margin-bottom: 4px;
+  }
+  .faq-item.aberto .faq-chevron { transform: rotate(-135deg); margin-bottom: -4px; }
+  .faq-resposta {
+    display: none; padding: 0 0 1.25rem;
+    font-size: 0.9rem; color: var(--texto-suave); line-height: 1.7;
+  }
+  .faq-item.aberto .faq-resposta { display: block; }
+
+  /* ── FORMULÁRIO ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .campo-grupo { display: flex; flex-direction: column; gap: 0.35rem; }
+  .campo-grupo.full { grid-column: 1 / -1; }
+  .campo-label { font-size: 0.8rem; font-weight: 500; color: var(--texto-suave); }
+  .campo-input, .campo-select {
+    padding: 0.75rem 1rem; border: 1px solid var(--cinza-borda);
+    border-radius: 4px; font-family: var(--fonte-corpo); font-size: 0.9rem;
+    color: var(--texto); background: var(--branco); transition: border-color 0.2s;
+    appearance: none;
+  }
+  .campo-input:focus, .campo-select:focus { outline: none; border-color: var(--verde-medio); }
+  .btn-form {
+    width: 100%; background: var(--dourado); color: var(--verde);
+    border: none; padding: 1rem; border-radius: 4px;
+    font-family: var(--fonte-corpo); font-size: 1rem; font-weight: 600;
+    cursor: pointer; margin-top: 0.5rem; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-form:hover { background: #b8943e; transform: translateY(-1px); }
+  .form-micro {
+    font-size: 0.73rem; color: var(--texto-suave); text-align: center;
+    margin-top: 0.6rem; display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap;
+  }
+  .lgpd { font-size: 0.72rem; color: var(--texto-suave); margin-top: 1rem; line-height: 1.5; }
+
+  /* ── CHAMADA FINAL ── */
+  .final-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .btn-final-pri {
+    display: inline-block; background: var(--dourado); color: var(--verde);
+    padding: 0.9rem 2rem; border-radius: 4px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-final-pri:hover { background: #b8943e; transform: translateY(-2px); }
+  .btn-final-sec {
+    display: inline-block; border: 1.5px solid var(--verde); color: var(--verde);
+    padding: 0.9rem 2rem; border-radius: 4px; font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-final-sec:hover { background: var(--verde-bg); }
+  .endereco-bloco {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--cinza-borda);
+    font-size: 0.85rem; color: var(--texto-suave);
+  }
+  .endereco-icon {
+    width: 32px; height: 32px; background: var(--verde-bg);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── RODAPÉ ── */
+  .rodape {
+    background: var(--verde); padding: 2rem;
+    text-align: center;
+  }
+  .rodape-marca { font-family: var(--fonte-display); font-size: 1.1rem; color: var(--branco); font-weight: 600; margin-bottom: 0.5rem; }
+  .rodape-rqe { font-size: 0.72rem; color: var(--verde-claro); margin-bottom: 1rem; letter-spacing: 0.05em; }
+  .rodape-disclaimer { font-size: 0.7rem; color: rgba(255,255,255,0.42); max-width: 640px; margin: 0 auto; line-height: 1.7; }
+
+  /* ── FLOAT WHATSAPP ── */
+  .float-whats {
+    position: fixed; bottom: 1.75rem; right: 1.75rem; z-index: 200;
+    display: flex; align-items: center; gap: 0.6rem;
+    background: #25D366; color: #fff;
+    padding: 0.75rem 1.25rem; border-radius: 50px;
+    font-family: var(--fonte-corpo); font-size: 0.85rem; font-weight: 600;
+    text-decoration: none; box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .float-whats:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,0.5); }
+  .float-whats svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero::after { display: none; }
+    .hero-esq { padding: 3rem 1.5rem 2rem; background: var(--verde); }
+    .hero-dir { display: none; }
+    .topbar { padding: 0.6rem 1rem; }
+    .topbar-marca strong { font-size: 0.9rem; }
+    .sim-grid { grid-template-columns: 1fr; }
+    .sobre-grid { grid-template-columns: 1fr; }
+    .sobre-foto { display: none; }
+    .passos { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .secao { padding: 3.5rem 1.25rem; }
+    .float-whats span { display: none; }
+    .float-whats { padding: 0.85rem; border-radius: 50%; }
+    .doctoralia-bloco { flex-direction: column; }
+  }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) { .fade-in { opacity: 1; transform: none; transition: none; } }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="topbar-marca">
+    <strong>Dra. Kalendra Vilete</strong>
+    <span>Medicina da Dor · RQE 53677 / 53678</span>
+  </div>
+  <a href="#formulario" class="btn-topo">Agendar minha avaliação</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-esq">
+    <div class="kicker">Especialista em Dor · Governador Valadares</div>
+    <h1>Sua dor é real —<br><em>e tem tratamento.</em></h1>
+    <p class="hero-apoio">Dor que não passa há meses? Dor na coluna, nas articulações ou nos músculos que limita o seu dia? Avaliação com médica especialista em Dor para entender a origem do que você sente e montar um plano para você voltar a viver com qualidade.</p>
+    <div>
+      <a href="#formulario" class="btn-hero-pri">Agendar minha avaliação</a>
+      <a href="https://www.doctoralia.com.br" target="_blank" rel="noopener" class="btn-hero-sec">Agendar pela Doctoralia</a>
+    </div>
+    <div class="hero-microcopy">
+      <span>Atendimento particular</span>
+      <span>Recibo para reembolso</span>
+      <span>Resposta no horário comercial</span>
+    </div>
+    <div class="selos">
+      <div class="selo">Especialista titulada</div>
+      <div class="selo">2 RQEs</div>
+      <div class="selo selo-dourado">★★★★★ Avaliações verificadas na Doctoralia</div>
+    </div>
+  </div>
+  <div class="hero-dir">
+    <div class="hero-foto-wrap">
+      <div class="foto-placeholder">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Foto da Dra. Kalendra aqui</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SIM? -->
+<section class="secao secao-alt">
+  <div class="container">
+    <div class="rotulo fade-in">Qualificação</div>
+    <h2 class="secao-titulo fade-in">Você responde SIM para<br>alguma dessas perguntas?</h2>
+    <div class="sim-grid">
+      <div class="sim-item fade-in">
+        <span class="sim-num">01</span>
+        <p class="sim-texto">Sua dor já virou rotina — e você se acostumou a conviver com ela?</p>
+      </div>
+      <div class="sim-item fade-in">
+        <span class="sim-num">02</span>
+        <p class="sim-texto">Já passou por vários médicos e saiu sem uma resposta clara?</p>
+      </div>
+      <div class="sim-item fade-in">
+        <span class="sim-num">03</span>
+        <p class="sim-texto">A dor está afetando o seu sono, o seu humor ou a sua disposição?</p>
+      </div>
+      <div class="sim-item fade-in">
+        <span class="sim-num">04</span>
+        <p class="sim-texto">Você não se reconhece mais, porque a dor impede coisas que antes fazia?</p>
+      </div>
+      <div class="sim-item fade-in" style="grid-column: 1 / -1; max-width: 520px;">
+        <span class="sim-num">05</span>
+        <p class="sim-texto">Sente que a sua dor nunca foi levada a sério?</p>
+      </div>
+    </div>
+    <div class="remate fade-in">Se você respondeu SIM para alguma delas, a Medicina da Dor pode te ajudar.</div>
+    <a href="#formulario" class="btn-hero-pri fade-in" style="background: var(--verde); color: var(--branco);">Quero ser avaliada</a>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="secao">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-foto">
+        <div class="sobre-foto-inner">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="1.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Foto da Dra. Kalendra aqui</span>
+        </div>
+      </div>
+      <div>
+        <div class="rotulo fade-in">Quem vai te atender</div>
+        <h2 class="secao-titulo fade-in">Dra. Kalendra Vilete</h2>
+        <p style="font-size: 1rem; color: var(--texto-suave); line-height: 1.75; margin-bottom: 1rem;" class="fade-in">
+          O foco do atendimento não é apenas aliviar o sintoma, mas investigar e tratar a origem da dor — para devolver qualidade de vida a cada paciente. Cada caso é avaliado de forma individual, com uma abordagem moderna que pode incluir procedimentos guiados por ultrassom.
+        </p>
+        <p style="font-size: 1rem; color: var(--texto-suave); line-height: 1.75; margin-bottom: 1.5rem;" class="fade-in">
+          Médica com titulação reconhecida em Anestesiologia e em Dor e Cuidados Paliativos, dedicada ao diagnóstico e ao tratamento das diferentes causas da dor.
+        </p>
+        <div class="credenciais fade-in">
+          <div class="credencial-item"><div class="credencial-dot"></div><span>Anestesiologia · RQE 53677</span></div>
+          <div class="credencial-item"><div class="credencial-dot"></div><span>Dor e Cuidados Paliativos · RQE 53678</span></div>
+          <div class="credencial-item"><div class="credencial-dot"></div><span>Atendimento Particular</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDIÇÕES -->
+<section class="secao secao-alt">
+  <div class="container">
+    <div class="rotulo fade-in">Para o seu caso</div>
+    <h2 class="secao-titulo fade-in">Condições que tratamos</h2>
+    <p class="secao-apoio fade-in">A Medicina da Dor cuida de dores persistentes que não melhoram com analgésicos comuns. Veja se a sua é uma delas.</p>
+    <div class="condicoes-grid">
+      <div class="condicao-card fade-in"><strong>Dor crônica</strong><p>Dor que persiste por mais de 3 meses.</p></div>
+      <div class="condicao-card fade-in"><strong>Dor lombar e na coluna</strong><p>Dores nas costas e na região lombar.</p></div>
+      <div class="condicao-card fade-in"><strong>Hérnia de disco e ciática</strong><p>Dor que irradia da coluna para a perna.</p></div>
+      <div class="condicao-card fade-in"><strong>Dor articular e artrose</strong><p>Dor e rigidez nas articulações.</p></div>
+      <div class="condicao-card fade-in"><strong>Dor musculoesquelética</strong><p>Dores em músculos, tendões e ossos.</p></div>
+      <div class="condicao-card fade-in"><strong>Fibromialgia</strong><p>Dor generalizada pelo corpo e fadiga.</p></div>
+      <div class="condicao-card fade-in"><strong>Dor neuropática</strong><p>Queimação, choque ou dormência por lesão de nervo.</p></div>
+      <div class="condicao-card fade-in"><strong>Cefaleias e enxaquecas</strong><p>Dores de cabeça recorrentes e incapacitantes.</p></div>
+    </div>
+    <div class="nota-condicoes fade-in">Não encontrou a sua dor na lista? Fale com a equipe — a avaliação é o primeiro passo para entender o seu caso.</div>
+  </div>
+</section>
+
+<!-- COMO TRATAMOS -->
+<section class="secao secao-verde">
+  <div class="container">
+    <div class="rotulo fade-in" style="color: var(--verde-claro);">Como tratamos</div>
+    <h2 class="secao-titulo fade-in">Tratamento moderno<br>e individualizado</h2>
+    <p class="secao-apoio fade-in">Cada caso é único. A conduta é definida após a avaliação e pode combinar diferentes abordagens — sempre com o cuidado certo para você.</p>
+    <div class="tratamentos-grid">
+      <div class="tratamento-card fade-in">
+        <div class="tratamento-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+        </div>
+        <strong>Guiado por ultrassom</strong>
+        <p>Bloqueios e infiltrações minimamente invasivos, com precisão e segurança.</p>
+      </div>
+      <div class="tratamento-card fade-in">
+        <div class="tratamento-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+        </div>
+        <strong>Manejo da dor crônica</strong>
+        <p>Plano individualizado para tratar a origem da dor, não apenas o sintoma.</p>
+      </div>
+      <div class="tratamento-card fade-in">
+        <div class="tratamento-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <strong>Abordagem multidisciplinar</strong>
+        <p>Cuidado integral, em conjunto com outras áreas quando necessário.</p>
+      </div>
+      <div class="tratamento-card fade-in">
+        <div class="tratamento-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <strong>Cirurgia só em último caso</strong>
+        <p>Existem muitas opções de tratamento antes de pensar em operar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="secao secao-alt">
+  <div class="container">
+    <div class="rotulo fade-in">Simples e acolhedor</div>
+    <h2 class="secao-titulo fade-in">Como funciona</h2>
+    <p class="secao-apoio fade-in">Do primeiro contato ao seu plano de tratamento, em três passos.</p>
+    <div class="passos">
+      <div class="passo fade-in">
+        <span class="passo-num" style="color: var(--verde);">01</span>
+        <strong style="color: var(--verde);">Agende sua avaliação</strong>
+        <p style="color: var(--texto-suave);">Fale com a equipe pelo WhatsApp ou agende pela Doctoralia, no melhor horário para você.</p>
+      </div>
+      <div class="passo fade-in">
+        <span class="passo-num" style="color: var(--verde);">02</span>
+        <strong style="color: var(--verde);">Consulta especializada</strong>
+        <p style="color: var(--texto-suave);">Avaliação detalhada para entender a origem da sua dor.</p>
+      </div>
+      <div class="passo fade-in">
+        <span class="passo-num" style="color: var(--verde);">03</span>
+        <strong style="color: var(--verde);">Plano de tratamento</strong>
+        <p style="color: var(--texto-suave);">Conduta individualizada para você retomar a qualidade de vida.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="secao">
+  <div class="container">
+    <div class="rotulo fade-in">Quem já foi atendido</div>
+    <h2 class="secao-titulo fade-in">Histórias de quem voltou a viver</h2>
+    <div class="depoimentos-grid">
+      <div class="depoimento-card fade-in">
+        <div class="depoimento-stars">★★★★★</div>
+        <p class="depoimento-texto">"Depoimento real do paciente aqui. A Dra. Kalendra foi muito atenciosa e me ajudou a entender minha dor de um jeito que nenhum outro médico tinha conseguido antes."</p>
+        <span class="depoimento-autor">Nome do Paciente · Cidade</span>
+      </div>
+      <div class="depoimento-card fade-in">
+        <div class="depoimento-stars">★★★★★</div>
+        <p class="depoimento-texto">"Depoimento real do paciente aqui. Depois de anos convivendo com dor crônica, finalmente encontrei um tratamento que funcionou para mim."</p>
+        <span class="depoimento-autor">Nome do Paciente · Cidade</span>
+      </div>
+      <div class="depoimento-card fade-in">
+        <div class="depoimento-stars">★★★★★</div>
+        <p class="depoimento-texto">"Depoimento real do paciente aqui. Atendimento humanizado, explicação clara do diagnóstico e plano de tratamento personalizado."</p>
+        <span class="depoimento-autor">Nome do Paciente · Cidade</span>
+      </div>
+    </div>
+    <div class="doctoralia-bloco fade-in">
+      <div>
+        <strong>Avaliações verificadas na Doctoralia</strong>
+        <p>Veja as opiniões de quem já foi atendido e agende sua consulta online com segurança.</p>
+      </div>
+      <a href="https://www.doctoralia.com.br" target="_blank" rel="noopener" class="btn-final-sec" style="white-space: nowrap;">Ver perfil e agendar</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="secao secao-alt">
+  <div class="container" style="max-width: 720px;">
+    <div class="rotulo fade-in">Dúvidas frequentes</div>
+    <h2 class="secao-titulo fade-in">Perguntas frequentes</h2>
+    <div class="faq-lista fade-in">
+      <div class="faq-item">
+        <button class="faq-pergunta">A medicina da dor trata só dor crônica?<div class="faq-chevron"></div></button>
+        <p class="faq-resposta">Não. Atua tanto em dores agudas quanto crônicas, buscando alívio e melhora da qualidade de vida.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta">O tratamento é sempre com remédio?<div class="faq-chevron"></div></button>
+        <p class="faq-resposta">Não. Pode incluir procedimentos como bloqueios e infiltrações, além de acompanhamento e orientação. A conduta é definida caso a caso.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta">Atende por convênio?<div class="faq-chevron"></div></button>
+        <p class="faq-resposta">O atendimento é particular, com emissão de recibo para solicitação de reembolso quando aplicável.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta">De quais cidades os pacientes vêm?<div class="faq-chevron"></div></button>
+        <p class="faq-resposta">O consultório fica em Governador Valadares e atende pacientes da cidade e de toda a região.</p>
+      </div>
+      <div class="faq-item">
+        <button class="faq-pergunta">Como faço para agendar?<div class="faq-chevron"></div></button>
+        <p class="faq-resposta">É só clicar no botão do WhatsApp nesta página. A equipe responde dentro do horário comercial e ajuda a marcar a sua avaliação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULÁRIO -->
+<section class="secao" id="formulario">
+  <div class="container" style="max-width: 680px;">
+    <div class="rotulo fade-in">Dê o primeiro passo</div>
+    <h2 class="secao-titulo fade-in">Agende a sua avaliação</h2>
+    <p class="secao-apoio fade-in">Preencha os dados e a equipe entra em contato pelo WhatsApp para marcar o melhor horário para você.</p>
+    <div class="form-grid fade-in">
+      <div class="campo-grupo full">
+        <label class="campo-label" for="nome">Seu nome completo</label>
+        <input class="campo-input" type="text" id="nome" placeholder="Ex: Maria Silva">
+      </div>
+      <div class="campo-grupo full">
+        <label class="campo-label" for="whats">Seu WhatsApp (com DDD)</label>
+        <input class="campo-input" type="tel" id="whats" placeholder="(33) 99999-9999">
+      </div>
+      <div class="campo-grupo full">
+        <label class="campo-label" for="dor">Qual a sua principal dor?</label>
+        <select class="campo-select campo-input" id="dor">
+          <option value="">Selecione uma opção…</option>
+          <option>Dor crônica</option>
+          <option>Dor lombar / na coluna</option>
+          <option>Hérnia de disco / ciática</option>
+          <option>Dor articular / artrose</option>
+          <option>Dor musculoesquelética</option>
+          <option>Fibromialgia</option>
+          <option>Dor neuropática</option>
+          <option>Cefaleia / enxaqueca</option>
+          <option>Outra dor</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-form fade-in" onclick="enviarWhatsApp()">Quero minha avaliação</button>
+    <div class="form-micro fade-in">
+      <span>Resposta dentro do horário comercial</span>
+      <span>Recibo para reembolso</span>
+    </div>
+    <p class="lgpd fade-in">Seus dados são usados apenas para entrar em contato e marcar a consulta, em conformidade com a LGPD.</p>
+  </div>
+</section>
+
+<!-- CHAMADA FINAL -->
+<section class="secao secao-alt">
+  <div class="container">
+    <div class="rotulo fade-in">Pronto para começar</div>
+    <h2 class="secao-titulo fade-in">Dê o primeiro passo para<br>entender a sua dor</h2>
+    <p class="secao-apoio fade-in">Agende a sua avaliação com a Dra. Kalendra Vilete e descubra o caminho de tratamento certo para o seu caso.</p>
+    <div class="final-ctas fade-in">
+      <a href="#formulario" class="btn-final-pri">Agendar minha avaliação</a>
+      <a href="https://www.doctoralia.com.br" target="_blank" rel="noopener" class="btn-final-sec">Agendar pela Doctoralia</a>
+    </div>
+    <div class="endereco-bloco fade-in">
+      <div class="endereco-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2D6A4F" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <div>
+        <strong style="display:block; font-size:0.85rem; color: var(--texto); margin-bottom:0.2rem;">Rua Dom Pedro II, 780 — Sala 1002, Centro</strong>
+        <span>Governador Valadares / MG</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <p class="rodape-marca">Dra. Kalendra Vilete — Medicina da Dor</p>
+  <p class="rodape-rqe">RQE 53677 / 53678</p>
+  <p class="rodape-disclaimer">Conteúdo de caráter informativo, em conformidade com o Código de Ética Médica e as normas de publicidade médica do CFM. Não substitui consulta, diagnóstico ou avaliação individual. Resultados variam de paciente para paciente.</p>
+</footer>
+
+<!-- FLOAT WHATSAPP -->
+<a href="https://wa.me/5533999999999?text=Olá,%20gostaria%20de%20agendar%20uma%20avaliação%20com%20a%20Dra.%20Kalendra." class="float-whats" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
+  </svg>
+  <span>Falar no WhatsApp</span>
+</a>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-pergunta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('aberto');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('aberto'));
+      if (!isOpen) item.classList.add('aberto');
+    });
+  });
+
+  // Fade-in ao scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Formulário → WhatsApp
+  function enviarWhatsApp() {
+    const nome = document.getElementById('nome').value.trim();
+    const whats = document.getElementById('whats').value.trim();
+    const dor = document.getElementById('dor').value;
+    if (!nome || !whats) { alert('Por favor, preencha seu nome e WhatsApp.'); return; }
+    const msg = encodeURIComponent(
+      `Olá! Gostaria de agendar uma avaliação.\n\nNome: ${nome}\nWhatsApp: ${whats}\nPrincipal dor: ${dor || 'Não informada'}`
+    );
+    window.open(`https://wa.me/5533999999999?text=${msg}`, '_blank');
+  }
+</script>
+</body>
+</html>
